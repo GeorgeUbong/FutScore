@@ -1,37 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚽ FutScore
 
-## Getting Started
+**Every Match. Every Moment. Stay in the Game.**
 
-First, run the development server:
+FutScore is a football fixtures and live-score application designed to keep football fans updated on the matches that matter. It brings live match updates, upcoming fixtures, and schedules from major football leagues into one convenient platform.
+
+Whether you're checking today's matches, keeping track of live games, or looking ahead to upcoming fixtures, FutScore makes it easier to stay connected to the action.
+
+## ✨ Features
+
+- **Live Matches** – Follow ongoing football matches and stay updated with live scores.
+- **Upcoming Fixtures** – Explore scheduled matches and see which teams are playing next.
+- **Major Leagues** – Access fixtures from some of the world's biggest football competitions.
+- **Match Information** – View essential match details, including teams, kick-off times, and match status.
+- **Responsive Design** – Enjoy a seamless experience across desktop, tablet, and mobile devices.
+
+## 🏆 Supported Competitions
+
+FutScore focuses on major football competitions, including:
+
+- English Premier League
+- Spanish La Liga
+- German Bundesliga
+- Italian Serie A
+- French Ligue 1
+- UEFA Champions League
+
+*Competition availability depends on the football data API.*
+
+## 🛠️ Built With
+
+- **Next.js** – React framework for building the application.
+- **Shadcn** - React styling library
+- **TypeScript** – Type-safe application development.
+- **Tailwind CSS** – Responsive and modern styling.
+- **API-Football** – Football fixtures, live scores, and match data.
+
+## 🚀 Getting Started
+
+To run FutScore locally, follow these steps.
+
+### 1. Clone the repository
+
+```bash
+git clone <your-repository-url>
+cd futscore
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_FOOTBALL_API_URL=https://v3.football.api-sports.io
+NEXT_FOOTBALL_API_KEY=your_api_key
+```
+
+Replace `your_api_key` with your API-Football key. Keep your API key private and never expose it in client-side code or commit it to GitHub.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view FutScore.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## 🔗 Data Source
 
-To learn more about Next.js, take a look at the following resources:
+Football data is provided by [API-Football](https://www.api-football.com/), which supplies fixtures, live match information, league data, and other football statistics.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+FutScore can be deployed using [Vercel](https://vercel.com/), with the required environment variables configured in the project's deployment settings.
 
-## Deploy on Vercel
+## 📌 Project Goal
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+FutScore aims to provide a simple, accessible, and convenient way for football fans to follow live matches and upcoming fixtures without having to navigate multiple platforms.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# FutScore
+---
+
+**FutScore — Stay Updated. Never Miss a Match.** ⚽
