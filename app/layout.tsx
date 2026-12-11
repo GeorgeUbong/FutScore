@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { geist, geistMono, googleSansFlex } from "./_utils/font";
@@ -22,6 +23,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-full flex flex-col">{children}</body>
+      <Script
+        src="https://www.sabilytics.com/script.js"
+        data-site="9238kw8noc0a"
+        data-domain="futscore-tan.vercel.app"
+      />
     </html>
   );
 }
