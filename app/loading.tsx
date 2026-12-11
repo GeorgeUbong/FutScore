@@ -21,6 +21,11 @@ export default function Loading() {
           className="h-auto w-40 object-contain"
         />
 
+        {/**bew */}
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-white sm:text-4xl">
+             FutScore
+            </h1>
+
         {/* Loader placed directly under the logo */}
         <div className="flex h-6 items-center justify-center">
           <div className="loader" />

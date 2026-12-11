@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { geist, geistMono, googleSansFlex } from "./_utils/font";
+import { geist, geistMono, googleSansFlex, rammettoOne } from "./_utils/font";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -19,6 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         geist.variable,
         geistMono.variable,
         googleSansFlex.variable,
+        rammettoOne.variable,
         "font-sans",
       )}
     >

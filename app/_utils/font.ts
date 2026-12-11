@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Google_Sans_Flex } from "next/font/google";
+import { Geist, Geist_Mono, Google_Sans_Flex, Rammetto_One } from "next/font/google";
 
 export const geist = Geist({
   subsets: ["latin"],
@@ -13,4 +13,10 @@ export const geistMono = Geist_Mono({
 export const googleSansFlex = Google_Sans_Flex({
   subsets: ["latin"],
   variable: "--font-google-sans-flex",
+});
+
+export const rammettoOne = Rammetto_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-rammetto-one",
 });

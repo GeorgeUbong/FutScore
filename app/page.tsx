@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { CalendarDays, Heart, RefreshCw } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -33,6 +34,7 @@ import {
 } from "@/components/ui/table";
 
 import Loading from "./loading";
+import Logo from "../public/Fut_Logo_2.png";
 import type { Match, MatchesResponse, Team } from "./_utils/apiRoutes";
 
 /* ---------------------------- Config ---------------------------- */
@@ -341,9 +343,17 @@ export default function Frontend() {
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         {/* Company name & support CTA */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-title text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
-            {COMPANY_NAME}
-          </h1>
+          <div className="flex items-center gap-3">
+            <Image
+              src={Logo}
+              alt={`${COMPANY_NAME} logo`}
+              className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
+              priority
+            />
+            <h1 className="font-heading text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+              {COMPANY_NAME}
+            </h1>
+          </div>
           <Button
             nativeButton={false}
             variant="secondary"
