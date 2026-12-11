@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react";
-import { CalendarDays, RefreshCw } from "lucide-react";
+import { CalendarDays, Heart, RefreshCw } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -339,10 +339,28 @@ export default function Frontend() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        {/* Company name */}
-        <h1 className="font-title text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
-          {COMPANY_NAME}
-        </h1>
+        {/* Company name & support CTA */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-title text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+            {COMPANY_NAME}
+          </h1>
+          <Button
+            nativeButton={false}
+            variant="secondary"
+            size="lg"
+            className="h-11 gap-2 rounded-[12px] border-[1.5px] hover:scale-105 border-primary bg-secondary px-5 text-sm font-semibold text-primary shadow-[0_3px_0_0_var(--color-primary)] transition-all hover:bg-secondary-300 active:translate-y-[2px] active:shadow-[0_1px_0_0_var(--color-primary)]"
+            render={
+              <a
+                href="https://buymeamalt.com/@ubxx"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            <Heart className="size-4 shrink-0" aria-hidden="true" />
+            Buy me zobo
+          </Button>
+        </div>
         <p className="mt-3 max-w-3xl font-body text-sm leading-6 text-muted-foreground sm:text-base">
           <span className="font-semibold text-foreground">
             {INTRO_TEXT.title}
