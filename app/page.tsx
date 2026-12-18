@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { CalendarDays, Heart, RefreshCw } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/badge";
+import { Button } from "@/components/button";
+import { Calendar } from "@/components/calendar";
+import { Card, CardContent } from "@/components/card";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "@/components/popover";
 import {
   Pagination,
   PaginationContent,
@@ -21,8 +21,8 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/components/ui/pagination";
-import { Skeleton } from "@/components/ui/skeleton";
+} from "@/components/pagination";
+import { Skeleton } from "@/components/skeleton";
 import {
   Table,
   TableBody,
@@ -31,11 +31,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/table";
+import Carousel from "@/components/Carousel";
 
 import Loading from "./loading";
 import Logo from "../public/Fut_Logo_2.png";
-import type { Match, MatchesResponse, Team } from "./_utils/apiRoutes";
+import type { Match as TableMatch, MatchesResponse, Team } from "./_utils/apiRoutes";
 
 /* ---------------------------- Config ---------------------------- */
 
@@ -76,9 +77,9 @@ const parseMonth = (month: string) => {
 const formatMonth = (month: string | null) =>
   month
     ? parseMonth(month).toLocaleDateString(undefined, {
-        month: "long",
-        year: "numeric",
-      })
+      month: "long",
+      year: "numeric",
+    })
     : "Choose month";
 
 const describeError = (error: unknown): string => {
@@ -86,7 +87,7 @@ const describeError = (error: unknown): string => {
     error instanceof MatchesRequestError
       ? error.status
       : (error as { status?: number; response?: { status?: number } })?.status ??
-        (error as { response?: { status?: number } })?.response?.status;
+      (error as { response?: { status?: number } })?.response?.status;
   if (status === 429) {
     return "Too many requests. The free plan allows about 10 per minute, so wait a moment and retry.";
   }
@@ -165,7 +166,7 @@ function TeamLabel({ team }: { team: Team }) {
   );
 }
 
-function MatchStatusCell({ match }: { match: Match }) {
+function MatchStatusCell({ match }: { match: TableMatch }) {
   const { status, score } = match;
   const home = score.fullTime.home ?? "-";
   const away = score.fullTime.away ?? "-";
@@ -232,7 +233,7 @@ export default function Frontend() {
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [calendarViewMonth, setCalendarViewMonth] = useState(() => new Date());
-  const [matches, setMatches] = useState<Match[]>([]);
+  const [matches, setMatches] = useState<TableMatch[]>([]);
   const [loading, setLoading] = useState(true);
   const [minimumLoadingElapsed, setMinimumLoadingElapsed] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -290,9 +291,9 @@ export default function Frontend() {
         if (!response.ok) {
           const message =
             typeof payload === "object" &&
-            payload !== null &&
-            "error" in payload &&
-            typeof payload.error === "string"
+              payload !== null &&
+              "error" in payload &&
+              typeof payload.error === "string"
               ? payload.error
               : "We couldn't load the fixtures. Check your connection and try again.";
           throw new MatchesRequestError(response.status, message);
@@ -340,6 +341,7 @@ export default function Frontend() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <Carousel />
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         {/* Company name & support CTA */}
         <div className="flex flex-wrap items-center justify-between gap-3">

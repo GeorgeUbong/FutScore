@@ -33,7 +33,7 @@ FutScore focuses on major football competitions, including:
 - **Shadcn** - React styling library
 - **TypeScript** – Type-safe application development.
 - **Tailwind CSS** – Responsive and modern styling.
-- **API-Football** – Football fixtures, live scores, and match data.
+- **football-data.org** – Football fixtures, live scores, and match data.
 
 ## 🚀 Getting Started
 
@@ -54,14 +54,17 @@ npm install
 
 ### 3. Configure environment variables
 
-Create a `.env.local` file in the project root:
+Copy `.env.example` to `.env.local` and add your API keys:
 
 ```env
-NEXT_FOOTBALL_API_URL=https://v3.football.api-sports.io
-NEXT_FOOTBALL_API_KEY=your_api_key
+NEXT_FOOTBALL_API_KEY=your_football_data_api_key
 ```
 
-Replace `your_api_key` with your API-Football key. Keep your API key private and never expose it in client-side code or commit it to GitHub.
+`NEXT_FOOTBALL_API_KEY` is used server-side by both the featured match carousel and the existing fixtures table. Keep it private and never expose it in client-side code or commit it.
+
+The carousel provider adapter is `lib/fixture-provider.ts`; replace its `getFixtures(from, to)` implementation to use another provider while keeping the normalized `Match` shape. Fixture requests are made server-side by `/api/fixtures`.
+
+The shared carousel photo is served by Wikimedia Commons. Replace `YOUR_CONTACT_EMAIL@example.com` in `app/api/hero-image/route.ts` with a monitored contact address before deployment.
 
 ### 4. Start the development server
 
@@ -75,7 +78,7 @@ Open [http://localhost:3000](http://localhost:3000) to view FutScore.
 
 ## 🔗 Data Source
 
-Football data is provided by [API-Football](https://www.api-football.com/), which supplies fixtures, live match information, league data, and other football statistics.
+Football data is provided by [football-data.org](https://www.football-data.org/), which supplies fixtures, live match information, league data, and other football statistics.
 
 ## 🚀 Deployment
 
